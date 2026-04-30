@@ -1,0 +1,15 @@
+name: Supabase Keep Alive
+on:
+  schedule:
+    - cron: "0 0 */3 * *" # Se ejecuta cada 3 días a medianoche (más que suficiente)
+  workflow_dispatch: # Esto permite que lo actives manualmente si quieres probarlo
+
+jobs:
+  ping_supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hacer consulta a la base de datos
+        run: |
+          curl -X GET "${{ secrets.SUPABASE_URL }}/rest/v1/perfiles?select=id&limit=1" \
+          -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+          -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
