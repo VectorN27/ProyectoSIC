@@ -13,7 +13,7 @@ const NuevoInspector = () => {
     setLoading(true);
     const { error } = await supabase.auth.signUp({
       email,
-      password: 'Inspector2026*', 
+      password: '123456', 
       options: {
         emailRedirectTo: window.location.origin + '/confirmacion',
         data: { full_name: nombre }

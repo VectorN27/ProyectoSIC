@@ -4,14 +4,15 @@ import { useNavigate } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import NuevoInspector from './NuevoInspector';
 import Inspecciones from './Inspecciones';
+import VistaInspector from './VistaInspector'; // <-- Importaremos este nuevo componente
 
-// ESTA LÍNEA ES LA QUE TE FALTA CORREGIR:
 import { 
   ClipboardList, 
   LayoutDashboard, 
   Shield, 
-  Activity // Puedes agregar más si los necesitas
+  Activity 
 } from 'lucide-react';
+
 interface DashboardProps { vista?: string; }
 
 const Dashboard = ({ vista = 'principal' }: DashboardProps) => {
@@ -44,18 +45,43 @@ const Dashboard = ({ vista = 'principal' }: DashboardProps) => {
         {(() => {
           switch (vista) {
             case 'nuevo': return <NuevoInspector />;
-            case 'inspecciones': return <Inspecciones />;
+            
+            // LÓGICA DE ROLES EN LA VISTA DE INSPECCIONES
+            case 'inspecciones': 
+              return rol === 'inspector_jefe' ? <Inspecciones /> : <VistaInspector />;
+            
             case 'perfil': return <div className="text-2xl font-bold">Perfil de {nombre}</div>;
+            
             default: return (
               <div className="animate-in fade-in duration-500">
                 <header className="mb-10">
-                  <h1 className="text-3xl font-black text-[#121212] tracking-tight">RESUMEN DE <span className="text-red-600">GESTIÓN</span></h1>
-                  <p className="text-slate-500 font-medium">Bienvenido, Inspector Jefe {nombre}.</p>
+                  <h1 className="text-3xl font-black text-[#121212] tracking-tight">
+                    RESUMEN DE <span className="text-red-600">GESTIÓN</span>
+                  </h1>
+                  <p className="text-slate-500 font-medium">
+                    {rol === 'inspector_jefe' ? `Bienvenido, Inspector Jefe ${nombre}.` : `Bienvenido, Inspector ${nombre}.`}
+                  </p>
                 </header>
+
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-white">
-                  <StatCard title="Total Inspecciones" value="42" icon={<ClipboardList />} bg="bg-[#121212]" />
-                  <StatCard title="En Curso" value="15" icon={<LayoutDashboard />} bg="bg-red-600" />
-                  <StatCard title="Finalizadas" value="27" icon={<Shield />} bg="bg-[#1a1a1a]" />
+                  <StatCard 
+                    title={rol === 'inspector_jefe' ? "Total Global" : "Mis Asignaciones"} 
+                    value={rol === 'inspector_jefe' ? "42" : "8"} 
+                    icon={<ClipboardList size={48} />} 
+                    bg="bg-[#121212]" 
+                  />
+                  <StatCard 
+                    title="En Curso" 
+                    value="15" 
+                    icon={<LayoutDashboard size={48} />} 
+                    bg="bg-red-600" 
+                  />
+                  <StatCard 
+                    title="Finalizadas" 
+                    value="27" 
+                    icon={<Shield size={48} />} 
+                    bg="bg-[#1a1a1a]" 
+                  />
                 </div>
               </div>
             );
@@ -68,7 +94,9 @@ const Dashboard = ({ vista = 'principal' }: DashboardProps) => {
 
 const StatCard = ({ title, value, bg, icon }: any) => (
   <div className={`${bg} p-8 rounded-2xl shadow-xl shadow-black/5 relative overflow-hidden group hover:scale-[1.02] transition-transform cursor-default`}>
-    <div className="absolute right-[-10%] top-[-10%] opacity-10 group-hover:scale-125 transition-transform duration-500">{icon}</div>
+    <div className="absolute right-[-5%] top-[-5%] opacity-10 group-hover:scale-110 transition-transform duration-500">
+      {icon}
+    </div>
     <p className="text-xs font-bold uppercase tracking-widest opacity-70 mb-2">{title}</p>
     <h3 className="text-4xl font-black">{value}</h3>
   </div>
