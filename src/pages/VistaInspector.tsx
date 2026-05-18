@@ -102,6 +102,23 @@ const VistaInspector = () => {
 
       if (updateError) throw updateError;
 
+      // --- INICIO CÓDIGO DE NOTIFICACIÓN (Agregar en handleCargarTodo) ---
+// 1. Buscamos a los Jefes
+const { data: jefes } = await supabase.from('perfiles').select('id').eq('rol', 'inspector_jefe');
+
+if (jefes && jefes.length > 0) {
+  const inspeccionActual = inspecciones.find(i => i.id === inspeccionId);
+  const notificaciones = jefes.map(jefe => ({
+    usuario_id: jefe.id,
+    titulo: 'Evidencia Recibida',
+    mensaje: `Se han cargado nuevos documentos para la inspección: "${inspeccionActual?.titulo}". Requiere su revisión.`,
+    tipo: 'revision'
+  }));
+  
+  await supabase.from('notificaciones').insert(notificaciones);
+}
+// --- FIN CÓDIGO DE NOTIFICACIÓN ---
+
       // Limpiar pre-carga y refrescar
       setArchivosStaged(prev => {
         const newState = { ...prev };

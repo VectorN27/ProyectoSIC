@@ -50,25 +50,52 @@ const Inspecciones = () => {
 
   // FUNCIONES DE GESTIÓN DE ESTADO (APROBAR / RECHAZAR)
   const gestionarVeredicto = async (id: string, nuevoEstado: 'completada' | 'rechazada') => {
-    if (nuevoEstado === 'rechazada' && !comentarioRechazo) {
-      alert("Por favor, indique el motivo del rechazo.");
-      return;
+  if (nuevoEstado === 'rechazada' && !comentarioRechazo) {
+    alert("Por favor, indique el motivo del rechazo.");
+    return;
+  }
+
+  // 1. Actualizamos el estado de la inspección
+  const { error } = await supabase
+    .from('inspecciones')
+    .update({ 
+      estado: nuevoEstado,
+      comentario_jefe: nuevoEstado === 'rechazada' ? comentarioRechazo : null 
+    })
+    .eq('id', id);
+
+  if (!error) {
+    // 2. Buscamos qué inspectores estaban asignados a esta tarea
+    const { data: asignados } = await supabase
+      .from('inspeccion_inspectores')
+      .select('inspector_id')
+      .eq('inspeccion_id', id);
+    
+    // 3. Obtenemos el título de la inspección para el mensaje
+    const inspeccionActual = inspecciones.find(i => i.id === id);
+
+    // 4. Creamos las notificaciones para los inspectores
+    if (asignados && asignados.length > 0) {
+      const titulo = nuevoEstado === 'completada' ? 'Inspección Aprobada' : 'Inspección Rechazada';
+      const mensajeBase = nuevoEstado === 'completada' 
+        ? `El jefe ha aprobado la documentación de la inspección: "${inspeccionActual?.titulo}". ¡Buen trabajo!` 
+        : `Su documentación para "${inspeccionActual?.titulo}" ha sido rechazada. Motivo: ${comentarioRechazo}`;
+      
+      const notificaciones = asignados.map(a => ({
+        usuario_id: a.inspector_id,
+        titulo: titulo,
+        mensaje: mensajeBase,
+        tipo: nuevoEstado === 'completada' ? 'aprobada' : 'rechazada'
+      }));
+
+      await supabase.from('notificaciones').insert(notificaciones);
     }
 
-    const { error } = await supabase
-      .from('inspecciones')
-      .update({ 
-        estado: nuevoEstado,
-        comentario_jefe: nuevoEstado === 'rechazada' ? comentarioRechazo : null 
-      })
-      .eq('id', id);
-
-    if (!error) {
-      setMostrandoInputRechazo(null);
-      setComentarioRechazo('');
-      fetchInspecciones();
-    }
-  };
+    setMostrandoInputRechazo(null);
+    setComentarioRechazo('');
+    fetchInspecciones();
+  }
+};
 
   const eliminarInspeccion = async (id: string) => {
     if (window.confirm("¿ELIMINAR ESTA ORDEN DE INSPECCIÓN?")) {
