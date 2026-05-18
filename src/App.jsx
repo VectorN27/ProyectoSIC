@@ -7,6 +7,8 @@ import {
 import Login from "../src/pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Confirmacion from "./pages/Confirmacion";
+import CambiarClave from "./pages/CambiarClave";
+
 function App() {
   return (
     // 2. Router envuelve toda la aplicación para permitir la navegación
@@ -31,6 +33,8 @@ function App() {
 
         {/* 3. La página de éxito que creamos antes */}
         <Route path="/confirmacion" element={<Confirmacion />} />
+
+        <Route path="/cambiar-clave" element={<CambiarClave />} />
 
         {/* 4. El "Seguro": Si la ruta no existe, vuelve al login */}
         <Route path="*" element={<Navigate to="/" />} />

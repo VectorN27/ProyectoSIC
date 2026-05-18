@@ -6,6 +6,7 @@ import NuevoInspector from './NuevoInspector';
 import Inspecciones from './Inspecciones';
 import VistaInspector from './VistaInspector';
 import Notificaciones from './Notificaciones';
+import Perfil from './Perfil';
 
 import { 
   ClipboardList, 
@@ -145,7 +146,7 @@ const Dashboard = ({ vista = 'principal' }: DashboardProps) => {
             case 'nuevo': return <NuevoInspector />;
             case 'inspecciones': return rol === 'inspector_jefe' ? <Inspecciones /> : <VistaInspector />;
             case 'notificaciones': return <Notificaciones />;
-            case 'perfil': return <div className="text-2xl font-bold">Perfil de {nombre}</div>;
+            case 'perfil': return <Perfil />;
             default: return (
               <div className="animate-in fade-in duration-700 max-w-[1400px] mx-auto space-y-10">
                 

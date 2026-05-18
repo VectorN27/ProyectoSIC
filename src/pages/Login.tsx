@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { supabase } from '../lib/supbaseClient';
 import { useNavigate } from 'react-router-dom';
 import { Lock, Mail, ShieldCheck, ArrowRight } from 'lucide-react';
+import logoSecretaria from '../assets/Logo.png';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -32,12 +33,22 @@ const Login = () => {
         <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-red-900/10 rounded-full blur-3xl"></div>
 
         <div className="relative z-10 text-center">
-          {/* Espacio para el Logo */}
-          <div className="mb-8 flex justify-center">
-            <div className="w-32 h-32 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl flex items-center justify-center shadow-2xl">
-              <ShieldCheck size={64} className="text-red-600 shadow-glow" />
-            </div>
-          </div>
+  {/* Espacio para el Logo */}
+  <div className="mb-8 flex justify-center">
+    {/* 1. Aumentamos a w-48 y h-48 para que sea mucho más grande y visible */}
+    <div className="w-40 h-40 md:w-48 md:h-48 bg-white/10 backdrop-blur-md border border-white/20 rounded-[2rem] flex items-center justify-center shadow-2xl p-2 overflow-hidden relative group">
+      
+      {/* 2. Le damos bordes redondeados a la imagen para matar las puntas */}
+      <img 
+        src={logoSecretaria} 
+        alt="Logo Oficial SICGG" 
+        className="w-full h-full object-contain rounded-3xl transition-transform duration-700 group-hover:scale-105" 
+      />
+      
+      {/* Brillo decorativo detrás del logo */}
+      <div className="absolute inset-0 rounded-[2rem] shadow-[inset_0_0_20px_rgba(255,255,255,0.1)] pointer-events-none"></div>
+    </div>
+  </div>
 
           {/* Nombre y Slogan */}
           <h1 className="text-4xl lg:text-5xl font-black text-white tracking-tighter mb-4">
