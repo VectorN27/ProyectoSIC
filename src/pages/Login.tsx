@@ -3,6 +3,7 @@ import { supabase } from '../lib/supbaseClient';
 import { useNavigate } from 'react-router-dom';
 import { Lock, Mail, ShieldCheck, ArrowRight } from 'lucide-react';
 import logoSecretaria from '../assets/Logo.png';
+import { Link } from 'react-router-dom';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -106,6 +107,15 @@ const Login = () => {
                 />
               </div>
             </div>
+
+            <div className="flex justify-end mt-2 mb-4">
+  <Link 
+    to="/recuperar-clave" 
+    className="text-[10px] font-black text-slate-400 hover:text-red-500 uppercase tracking-widest transition-colors"
+  >
+    ¿Olvidaste tu contraseña?
+  </Link>
+</div>
 
             {/* Botón de Acceso */}
             <button 

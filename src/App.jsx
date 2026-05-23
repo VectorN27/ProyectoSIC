@@ -8,6 +8,7 @@ import Login from "../src/pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Confirmacion from "./pages/Confirmacion";
 import CambiarClave from "./pages/CambiarClave";
+import RecuperarClave from "./pages/RecuperarClave";
 
 function App() {
   return (
@@ -35,6 +36,8 @@ function App() {
         <Route path="/confirmacion" element={<Confirmacion />} />
 
         <Route path="/cambiar-clave" element={<CambiarClave />} />
+
+        <Route path="/recuperar-clave" element={<RecuperarClave />} />
 
         {/* 4. El "Seguro": Si la ruta no existe, vuelve al login */}
         <Route path="*" element={<Navigate to="/" />} />
